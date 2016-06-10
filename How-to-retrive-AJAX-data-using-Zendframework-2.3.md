@@ -3,45 +3,45 @@ I'll publish my "way" in order to help others to save time.
 
 First step: Create a route and register a controller to direct all (or almost all) your ajax calls (tutorials said 1 route, perhaps a controller, and at least 1 action for each request ... I think thats the best way to waste time and coding)  
 In your module.config.php file:
-`// Register the controller as invokable `
-`return [ // the return array in module.config.php`
-    `'controllers' => [`
-        `'invokables' => [`
-            `// ... other cotrollers declarations,`
-            `'myModule\Controller\Ajax' => 'myModule\Controller\AjaxController',`
+    `// Register the controller as invokable `
+    `return [ // the return array in module.config.php`
+        `'controllers' => [`
+            `'invokables' => [`
+                `// ... other cotrollers declarations,`
+                `'myModule\Controller\Ajax' => 'myModule\Controller\AjaxController',`
+            `],`
+            `// factories, etc. ...,`
         `],`
-        `// factories, etc. ...,`
-    `],`
-    `'router' => [`
-        `'routes' => [`
-            `// ... your routes,`
-            `'ayaxresponser' => [`
-                `'type'    => 'segment',`
-                `'options' => [`
-                    `'route' => '/mytools/ajax[/:action][/:garbage]',`
-                    `// :action to mask posible acctions you need to add`
-                    `// :garbage to add a like timestamp string to break cache if needed`
-                    `'defaults' => [`
-                        `'controller' => 'myModule\Controller\Ajax',`
-                        `'action'     => 'index'                        `
-                    `]`
-                `], // options`
-                `'may_terminate' => true,`
-                `'child_routes'  => [`
-                    `// a dumie route to have / terminated calls`
-                    `'ajaxslashroutes' => [ `
-                        `'type' => 'literal', `
-                        `'options' => [ `
-                            `'route' => '/', `
-                            `'defaults' => [`
-                                `'controller' => 'myModule\Controller\Ajax', `
-                                `'action' => 'index' `
-                            `] `
+        `'router' => [`
+            `'routes' => [`
+                `// ... your routes,`
+                `'ayaxresponser' => [`
+                    `'type'    => 'segment',`
+                    `'options' => [`
+                        `'route' => '/mytools/ajax[/:action][/:garbage]',`
+                        `// :action to mask posible acctions you need to add`
+                        `// :garbage to add a like timestamp string to break cache if needed`
+                        `'defaults' => [`
+                            `'controller' => 'myModule\Controller\Ajax',`
+                            `'action'     => 'index'                        `
                         `]`
-                    `], // slashroutes`
-                `] // child_routes`
-            `], // ayaxresponser`
-        `], // routes`
-    `] // router`
-    `// view and other config keys,`
-`];`
+                    `], // options`
+                    `'may_terminate' => true,`
+                    `'child_routes'  => [`
+                        `// a dumie route to have / terminated calls`
+                        `'ajaxslashroutes' => [ `
+                            `'type' => 'literal', `
+                            `'options' => [ `
+                                `'route' => '/', `
+                                `'defaults' => [`
+                                    `'controller' => 'myModule\Controller\Ajax', `
+                                    `'action' => 'index' `
+                                `] `
+                            `]`
+                        `], // slashroutes`
+                    `] // child_routes`
+                `], // ayaxresponser`
+            `], // routes`
+        `] // router`
+        `// view and other config keys,`
+    `];`
